@@ -394,21 +394,22 @@ nav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45d
 </style>
 <link rel="icon" href="beacon.svg">
 <link rel="stylesheet" href="campaigns.css?v=a1a2f78530">
+<script defer src="/clean-url.js"></script>
 </head>
 <body>
 
 <!-- ===== NAVBAR ===== -->
 <nav id="nav">
   <div class="nav-inner">
-    <a class="brand" href="index.html"><img width="42" height="42" src="beacon.svg" alt=""><span>Lighthouse<small>AI Consulting</small></span></a>
+    <a class="brand" href="/"><img width="42" height="42" src="beacon.svg" alt=""><span>Lighthouse<small>AI Consulting</small></span></a>
     <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="nav-links">
-      <a href="index.html#services">Services</a>
-      <a href="real-estate.html">Real Estate</a>
-      <a href="healthcare-staffing.html">Healthcare Staffing</a>
-      <a href="case-studies.html">Case Studies</a>
-      <a href="about.html#values">Why Us</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="/#services">Services</a>
+      <a href="/real-estate">Real Estate</a>
+      <a href="/healthcare-staffing">Healthcare Staffing</a>
+      <a href="/case-studies">Case Studies</a>
+      <a href="/about#values">Why Us</a>
+      <a href="/#contact">Contact</a>
       <a href="#book" class="btn nav-cta">Book a call</a>
     </div>
   </div>
@@ -802,7 +803,7 @@ nav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45d
       e.preventDefault();
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
         .then(function (r) {
-          if (r.ok) { window.location.href = 'thank-you.html'; }
+          if (r.ok) { window.location.href = '/thank-you'; }
           else { alert('Something went wrong. Please try again.'); }
         })
         .catch(function () { alert('Something went wrong. Please try again.'); });
