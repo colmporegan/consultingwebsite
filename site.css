@@ -265,3 +265,29 @@ footer a:last-child{margin-left:auto}
   .revive .btn{width:min(100%,310px)}
   .revive ul{font-size:13px;column-gap:14px;margin-top:22px}
 }
+
+/* About Lighthouse */
+.nav-links [aria-current]{text-decoration:underline;text-decoration-color:#ca902e;text-decoration-thickness:2px;text-underline-offset:7px}
+.about-hero p{margin-bottom:28px;max-width:min(42vw,520px)}
+#values header,.mission{text-align:center}
+#values h2{margin-top:0}
+#values header p{max-width:52ch;margin:0 auto;font-size:clamp(17px,1.4vw,21px);text-wrap:balance}
+.mission{margin-top:44px;background:linear-gradient(115deg,var(--ink),var(--sea));border-radius:20px;padding:clamp(30px,4vw,60px) 6%;color:white}
+.mission .label{justify-content:center;color:var(--gold)}
+.mission .label:before{display:none}
+.mission p{margin:18px auto 0;max-width:50ch;font:clamp(24px,2.4vw,36px)/1.32 var(--display);letter-spacing:-.02em;text-wrap:balance;opacity:1}
+.principles{margin-top:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.principles article{padding:clamp(24px,2.2vw,34px)}
+.principles article>p{margin-bottom:0}
+.principles article:is(:hover,:focus-within){box-shadow:0 6px 24px #102b4906}
+.strategy a.btn:first-child{width:min(100%,315px)}
+.strategy a.secondary{background:transparent;color:white;border:1px solid #ffffff70}
+.strategy a.secondary:hover{background:#ffffff18;border-color:white;color:white}
+main:has(.strategy)+footer{border-top:1px solid #ffffff33}
+@media(max-width:1050px){.principles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){
+  .about-hero p{max-width:480px}
+  .principles{grid-template-columns:100%}
+  .strategy h2{font-size:clamp(29px,8.7vw,46px)}
+  .strategy .revive-actions a.btn{width:min(100%,315px);padding-inline:12px;font-size:15px}
+}

@@ -15,7 +15,7 @@
   <div class="wrap bar">
     <a class="brand" href="#home"><img src="beacon.svg" alt="" width="44" height="48"><span>Lighthouse<small>AI Consulting</small></span></a>
     <button class="nav-toggle" aria-label="Toggle menu" aria-controls="links" aria-expanded="false"><span></span></button>
-    <div class="nav-links" id="links"><a href="#services">Services</a><a href="#case-studies">Case Studies</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    <div class="nav-links" id="links"><a href="#services">Services</a><a href="#case-studies">Case Studies</a><a href="about.html">About</a><a href="#contact">Contact</a></div>
     <a class="btn" href="#contact">Book a Free Call <span aria-hidden="true">→</span></a>
   </div>
 </nav>
@@ -170,10 +170,6 @@
   <div class="label">Case studies</div><h2>Previous AI strategy work</h2>
   <p>Two clients share how they used their AI marketing roadmaps.</p>
   <div class="quotes"><article><blockquote>“He asked great questions to make sure the roadmap matched what I needed, and gave me a clear plan with practical tools I could use straight away.”</blockquote><div class="person"><img src="images/ricardo.jpg" width="60" height="60" loading="lazy" alt=""><div>Ricardo Wilkins<small>Health Science Author, ASEA</small></div></div><a class="textlink" href="case-studies.html#ricardo">Read case study →</a></article><article><blockquote>“He broke the process down into bite-size steps and spoke directly to my pain points.”</blockquote><div class="person"><img src="images/shawn.jpg" width="60" height="60" loading="lazy" alt=""><div>Shawn Jones Clarke<small>Wellness Consultant, ASEA</small></div></div><a class="textlink" href="case-studies.html#shawn">Read case study →</a></article></div></div></section>
-<section class="wrap split pad" id="about">
-  <img class="portrait" src="images/Headshot.jpg" width="576" height="576" alt="Colm O’Regan" loading="lazy">
-  <div id="why"><div class="label">About Lighthouse</div><h2>I’m Colm O’Regan.</h2><p>I spent over a decade working in research labs and earned a PhD in chemistry. I bring the same habits to AI consulting. We agree on what success looks like, run a small test and examine the evidence together.</p><p>Since 2015, I’ve helped businesses with marketing, content and technology adoption. Today I help businesses reconnect with people who’ve already shown an interest. You work directly with me from the first call through launch.</p><p>Based in Ireland, I work with teams worldwide. Lighthouse takes its name from Fastnet Rock off the coast of West Cork.</p></div>
-</section>
 <section class="mist pad" id="contact"><div class="wrap split">
   <div><div class="label">Free 30-minute call</div><h2>Let’s talk about your leads.</h2>
     <p>Tell me where your enquiries come from and what happens after the first conversation. We’ll identify a group of leads to start with and plan the first follow-up.</p>
@@ -183,9 +179,9 @@
     <input type="hidden" name="_source" value="lead-reactivation">
     <label for="name">Your name</label><input id="name" type="text" name="name" autocomplete="name" required>
     <label for="email">Work email</label><input id="email" type="email" name="email" autocomplete="email" required>
-    <label for="company">Company <span>(optional)</span></label><input id="company" type="text" name="company" autocomplete="organization">
-    <label for="service">Where would you like help?</label><select id="service" name="service"><option>Not sure yet, let’s talk</option><option>Database Reactivation Bot</option><option>Speed to Lead AI Bot</option><option>Out of Hours AI Bot</option><option>Google Reviews AI Bot</option></select>
-    <label for="message">Your biggest bottleneck <span>(optional)</span></label><textarea id="message" name="message" placeholder="Tell me how you follow up today. Please leave out personal details about your leads."></textarea>
+    <label for="company">Company</label><input id="company" type="text" name="company" autocomplete="organization" required>
+    <label for="service">Where would you like help?</label><select id="service" name="service" required><option value="" disabled selected>Select an option</option><option>Not sure yet, let’s talk</option><option>Database Reactivation Bot</option><option>Speed to Lead AI Bot</option><option>Out of Hours AI Bot</option><option>Google Reviews AI Bot</option></select>
+    <label for="message">How can I help?</label><textarea id="message" name="message" placeholder="Tell me a little about your business" required></textarea>
     <button type="submit" class="btn btn-primary">Request a discovery call</button><p class="form-note">I’ll reply to arrange a time for us to talk.</p><p id="form-status" role="status" aria-live="polite" hidden></p>
   </form>
 </div></section>
