@@ -10,12 +10,12 @@
   --accent-dark:#245884;
   --accent-soft:#edf3f6;
   --muted:#41556b;
-  --display:Georgia,'Times New Roman',serif;
+  --display:var(--body);
   --body:'Helvetica Neue',Arial,sans-serif;
   --mono:var(--body);
 }
 nav,nav.scrolled{background:var(--ink)}
-.brand{font-size:24px;line-height:1;letter-spacing:-.04em}
+.brand{font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:1;letter-spacing:-.04em}
 .brand small{display:block;font:bold 9px Arial;letter-spacing:1.9px;text-transform:uppercase;margin-top:5px}
 .brand img{background:var(--card);border-radius:50%;padding:5px}
 .nav-links>a:not(.btn){color:white}
@@ -25,7 +25,7 @@ nav,nav.scrolled{background:var(--ink)}
 .hero-glow{display:none}
 .hero-inner{width:100%;max-width:var(--maxw)}
 .hero-inner>div:first-child{max-width:700px}
-.hero h1,h2.section-title,.hero-strip .stat b{font-weight:400;letter-spacing:-.04em}
+.hero h1,h2.section-title,.hero-strip .stat b{font-weight:700;letter-spacing:-.04em}
 .hero h1 .hl{font-style:italic}
 .hero .sub,.hero .reassure,.hero-strip .stat span{color:white}
 .hero-strip{gap:36px;margin-top:52px}
