@@ -30,11 +30,6 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape' && na
 document.addEventListener('click', event => {
   if (!nav.contains(event.target)) closeMenu();
 });
-document.querySelectorAll('[data-service]').forEach(link => {
-  link.addEventListener('click', () => {
-    document.getElementById('service').value = link.dataset.service;
-  });
-});
 
 const demo = document.querySelector('#demo');
 if (demo) {
