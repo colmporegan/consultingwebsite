@@ -1,576 +1,195 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-IE">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lighthouse AI Consulting · AI automation for life science recruitment</title>
-<meta name="description" content="I help life science recruitment teams reduce manual admin with custom AI automations for CV screening, candidate re-engagement, outreach and interview scheduling, supported by practical guidance on navigating regulations like the EU AI Act.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --sky1:#101a30; --sky2:#233150; --dusk:#6a4a63; --horizon:#c9885f;
-    --sand:#EEE2CC; --sand2:#E6D7BC; --cream:#FBF4E7; --card:#F6EFDF;
-    --beam:#F4B26A; --coral:#E98A5B; --ink:#182338; --deep:#14233C;
-    --muted:#5b5343; --faint:#8a8069; --line:#DED0B5;
-    --disp:'Bricolage Grotesque',sans-serif; --body:'Inter',sans-serif;
-    --maxw:1140px;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{background:var(--sand);color:var(--ink);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  .container{max-width:var(--maxw);margin:0 auto;padding:0 34px}
-  a{color:inherit;text-decoration:none}
-  h1,h2,h3,h4{font-family:var(--disp);font-weight:600;letter-spacing:-.02em;line-height:1.14}
-  section{position:relative}
-  .eyebrow{font-family:var(--body);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--coral);font-weight:600;margin-bottom:18px;display:inline-block}
-  .band-dark .eyebrow{color:var(--beam)}
-
-  /* buttons */
-  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;padding:15px 28px;border-radius:100px;border:1px solid transparent;cursor:pointer;transition:background .2s,transform .18s,color .2s}
-  .btn-primary{background:var(--beam);color:#3a2410;border-color:var(--beam)}
-  .btn-primary:hover{background:#ffc987;transform:translateY(-1px)}
-  .btn-ghost{background:transparent;color:var(--cream);border-color:rgba(251,244,231,.45)}
-  .btn-ghost:hover{background:rgba(251,244,231,.1)}
-
-  /* ---------- NAV ---------- */
-  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(16,26,48,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(251,244,231,.08)}
-  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:15px 34px;display:flex;align-items:center;justify-content:space-between}
-  .nav-logo{font-family:var(--disp);font-weight:600;font-size:19px;color:var(--cream);display:flex;align-items:center;gap:11px}
-  .nav-logo em{font-style:normal;color:var(--beam)}
-  .nav-links{display:flex;align-items:center;gap:26px}
-  .nav-links>a:not(.btn){color:rgba(251,244,231,.72);font-size:14.5px;transition:color .2s}
-  .nav-links>a:not(.btn):hover{color:#fff}
-  .nav-links .btn{padding:10px 20px;font-size:14px}
-  .nav-toggle{display:none;background:none;border:1px solid rgba(251,244,231,.3);border-radius:8px;padding:8px 9px;cursor:pointer}
-  .nav-toggle span{display:block;width:20px;height:2px;background:var(--cream);border-radius:2px;transition:transform .25s,opacity .2s}
-  .nav-toggle span+span{margin-top:5px}
-  nav.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  nav.open .nav-toggle span:nth-child(2){opacity:0}
-  nav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-
-  /* ---------- HERO SCENE ---------- */
-  .scene{position:relative;min-height:90vh;overflow:hidden;color:var(--cream);display:flex;align-items:center;
-    background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 40%,var(--dusk) 72%,var(--horizon) 100%)}
-  .stars{position:absolute;inset:0;z-index:0}
-  .stars i{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.7}
-  .glow{position:absolute;left:50%;top:58%;width:1000px;height:1000px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(244,178,106,.22),transparent 60%);pointer-events:none;z-index:0}
-  .beam{position:absolute;right:15%;bottom:150px;width:62%;height:520px;transform-origin:bottom right;transform:rotate(8deg);z-index:1;
-    background:linear-gradient(to top left,rgba(255,214,150,.5),rgba(244,178,106,.12) 55%,rgba(244,178,106,0) 78%);
-    clip-path:polygon(100% 100%,52% 0,100% 0);filter:blur(2px)}
-  .beam.b2{transform:rotate(-6deg);opacity:.55}
-
-  .house{position:absolute;right:13%;bottom:0;width:120px;z-index:2;filter:drop-shadow(0 18px 30px rgba(0,0,0,.4))}
-  .lantern{width:34px;height:22px;background:var(--beam);margin:0 auto;border-radius:3px 3px 0 0;box-shadow:0 0 30px 8px rgba(244,178,106,.85)}
-  .gallery{width:54px;height:8px;background:#e7dccb;margin:0 auto;border-radius:2px}
-  .towerwrap{position:relative;width:64px;margin:0 auto}
-  .tower{width:64px;height:158px;background:linear-gradient(90deg,#e0d3bd,#f6efe2 42%,#ded0b8);clip-path:polygon(27% 0,73% 0,88% 100%,12% 100%)}
-  .band{position:absolute;left:50%;transform:translateX(-50%);width:64px;height:24px;background:var(--coral)}
-  .band.b1{top:36px;clip-path:polygon(30% 0,70% 0,74% 100%,26% 100%)}
-  .band.b2{top:96px;clip-path:polygon(26% 0,74% 0,80% 100%,20% 100%)}
-  .base{width:100px;height:18px;background:#1a2740;margin:0 auto;border-radius:3px}
-  .rocks{position:absolute;left:0;right:0;bottom:0;height:64px;z-index:1;background:#15233a;
-    clip-path:polygon(0 60%,8% 42%,20% 56%,34% 34%,50% 54%,66% 32%,82% 54%,92% 40%,100% 58%,100% 100%,0 100%)}
-
-  .hero-copy{position:relative;z-index:3;max-width:660px;padding-top:70px}
-  .hero-copy h1{font-family:var(--disp);font-weight:600;font-size:clamp(38px,5.8vw,72px);line-height:1.05;letter-spacing:-.03em}
-  .hero-copy h1 em{font-style:normal;color:var(--beam)}
-  .hero-copy p{font-size:clamp(17px,2vw,20px);color:rgba(251,244,231,.8);margin-top:26px;max-width:50ch;line-height:1.6}
-  .hero-ctas{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap}
-
-  /* ---------- LOGOS ---------- */
-  .logos{background:var(--sand);padding:44px 0;border-bottom:1px solid var(--line)}
-  .logos-label{text-align:center;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:22px}
-  .logos-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 46px}
-  .logos-grid span{font-family:var(--disp);font-size:19px;color:var(--muted);opacity:.75}
-
-  /* ---------- SECTION FRAME ---------- */
-  .pad{padding:clamp(72px,10vw,120px) 0}
-  .band-warm{background:var(--sand2)}
-  .band-dark{background:var(--deep);color:var(--cream)}
-  .band-dark h2,.band-dark h3{color:var(--cream)}
-  .sec-head h2{font-size:clamp(28px,4vw,44px);color:var(--ink);max-width:20ch}
-  .band-dark .sec-head h2{color:var(--cream)}
-  .sec-head .intro{color:var(--muted);font-size:17px;line-height:1.75;max-width:66ch;margin-top:16px}
-  .band-dark .sec-head .intro{color:rgba(251,244,231,.72)}
-
-  /* ---------- WHAT IS / STORY ---------- */
-  .what-is-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
-  .what-is h2{font-size:clamp(28px,4vw,44px);margin-bottom:22px}
-  .what-is p{color:var(--muted);font-size:17px;line-height:1.8;margin-bottom:16px;max-width:56ch}
-  .what-is-logo{text-align:center}
-  .what-is-logo img{width:340px;max-width:100%;filter:none}
-
-  /* ---------- WHY (dark) ---------- */
-  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:52px}
-  .why-card{background:rgba(251,244,231,.05);border:1px solid rgba(251,244,231,.12);border-radius:18px;padding:30px 28px}
-  .why-card .icon{font-size:26px;margin-bottom:16px}
-  .why-card h3{font-size:21px;color:var(--cream);margin-bottom:8px}
-  .why-card p{color:rgba(251,244,231,.68);font-size:15px}
-
-  /* ---------- SERVICES ---------- */
-  .services .lead{color:var(--muted);font-size:17px;line-height:1.8;max-width:70ch;margin:16px 0 50px}
-  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .service-card{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:30px 28px;display:flex;flex-direction:column}
-  .service-card h3{font-size:20px;margin-bottom:12px}
-  .service-card>p{color:var(--muted);font-size:14.5px;margin-bottom:16px;flex:1}
-  .service-card .bestfor{font-size:12.5px;color:var(--faint);margin-bottom:16px}
-  .service-card>a{color:var(--coral);font-weight:600;font-size:14.5px;border-bottom:1.5px solid transparent;align-self:flex-start;transition:border-color .2s}
-  .service-card>a:hover{border-color:var(--coral)}
-
-  /* ---------- TESTIMONIALS ---------- */
-  .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
-  .test-card{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:30px 28px;display:flex;flex-direction:column}
-  .test-card .stars{color:var(--coral);letter-spacing:3px;font-size:14px;margin-bottom:16px}
-  .test-card blockquote{font-family:var(--disp);font-size:16px;line-height:1.6;color:var(--ink);font-weight:400;margin-bottom:18px;flex:1}
-  .test-card .attr{font-size:13.5px;color:var(--muted)}
-
-  /* ---------- CONTACT (dark) ---------- */
-  .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-  .contact h2{font-size:clamp(26px,3.4vw,40px);margin-bottom:16px}
-  .contact p{color:rgba(251,244,231,.72);font-size:17px;line-height:1.7;max-width:44ch}
-  .contact-info{margin-top:22px;font-size:15px;color:rgba(251,244,231,.72)}
-  .contact-info a{color:var(--beam);border-bottom:1px solid rgba(244,178,106,.4)}
-  .contact-form{background:var(--cream);border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:13px}
-  .contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:var(--body);font-size:15px;color:var(--ink)}
-  .contact-form textarea{resize:vertical;min-height:96px}
-  .contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--faint)}
-  .contact-form select{color:var(--muted)}
-  .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:none;border-color:var(--coral)}
-  .contact-form .btn{width:100%;justify-content:center;margin-top:4px}
-
-  /* ---------- ABOUT ---------- */
-  .about-wrap{display:grid;grid-template-columns:260px 1fr;gap:56px;align-items:center}
-  .about-photo{width:260px;height:300px;object-fit:cover;border-radius:6px;filter:grayscale(.18) sepia(.05);border:6px solid var(--cream);box-shadow:0 22px 44px -22px rgba(24,35,56,.5)}
-  .about h2{font-size:clamp(26px,3.4vw,40px);margin-bottom:18px}
-  .about p{color:var(--muted);font-size:16.5px;line-height:1.8;margin-bottom:15px;max-width:60ch}
-  .about p strong{color:var(--ink);font-weight:600}
-
-  /* ---------- FAQ ---------- */
-  .faq h2{font-size:clamp(28px,4vw,44px);margin-bottom:44px}
-  .faq-list{display:grid;grid-template-columns:1fr 1fr;gap:34px 48px}
-  .faq-item h3{font-size:19px;margin-bottom:8px;color:var(--ink)}
-  .faq-item p{color:var(--muted);font-size:15px;line-height:1.7}
-
-  /* ---------- FINAL CTA ---------- */
-  .final-cta{background:linear-gradient(160deg,var(--sky1),var(--dusk) 120%);color:var(--cream);text-align:center;overflow:hidden}
-  .final-cta::after{content:"";position:absolute;left:50%;top:-40%;width:700px;height:700px;transform:translateX(-50%);background:radial-gradient(circle,rgba(244,178,106,.2),transparent 60%)}
-  .final-cta .container{position:relative;z-index:1}
-  .final-cta h2{font-size:clamp(30px,4.6vw,52px);margin-bottom:14px}
-  .final-cta p{color:rgba(251,244,231,.78);font-size:18px;margin-bottom:32px}
-  .final-cta .hero-ctas{justify-content:center}
-
-  /* ---------- FOOTER ---------- */
-  footer{background:var(--deep);color:rgba(251,244,231,.55);padding:34px 0;font-size:14px}
-  .footer-bottom{display:flex;justify-content:center;align-items:center}
-
-  /* ---------- RESPONSIVE ---------- */
-  @media(max-width:920px){
-    .what-is-wrap{grid-template-columns:1fr;gap:40px}
-    .what-is-logo{order:-1}
-    .why-grid{grid-template-columns:1fr}
-    .services-grid,.test-grid{grid-template-columns:1fr}
-    .contact-wrap{grid-template-columns:1fr;gap:34px}
-    .about-wrap{grid-template-columns:1fr;gap:30px;text-align:center}
-    .about-photo{margin:0 auto}
-    .faq-list{grid-template-columns:1fr;gap:26px}
-  }
-  @media(max-width:760px){
-    .nav-toggle{display:block}
-    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(16,26,48,.98);backdrop-filter:blur(14px);padding:8px 34px 20px;border-bottom:1px solid rgba(251,244,231,.1)}
-    nav.open .nav-links{display:flex}
-    .nav-links>a:not(.btn){padding:13px 0;border-bottom:1px solid rgba(251,244,231,.08)}
-    .nav-links .btn{margin-top:14px;justify-content:center}
-    .house{width:92px}.beam{opacity:.6}
-  }
-
-  /* Support the updated content using the original site design. */
-  html{scroll-padding-top:90px}
-  :focus-visible{outline:3px solid var(--coral);outline-offset:4px}
-  .skip-link{position:fixed;top:-80px;left:16px;background:var(--cream);padding:12px 20px;z-index:200}
-  .skip-link:focus{top:12px}
-  .scene .eyebrow{color:var(--beam)}
-  .scene{padding:120px 0 110px}
-  .hero-copy{padding-top:0}
-  .services-grid{margin-top:42px;grid-template-columns:repeat(2,1fr)}
-  .workflow-label{font-size:12px;color:var(--muted);margin-bottom:14px}
-  .outcome{font-size:13px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted)}
-  .governance-layout{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-  .governance-points article{padding:24px 0;border-top:1px solid rgba(251,244,231,.2)}
-  .governance-points h3{font-size:22px;margin-bottom:10px}
-  .governance-points p{font-size:15px;color:rgba(251,244,231,.78)}
-  .governance-points .governance-note{font-size:12px}
-  .source-link{display:inline-block;color:var(--beam);font-size:13px;margin-top:24px;text-decoration:underline}
-  .testimonial-context{color:var(--muted);margin-top:16px}
-  .contact-form label{font-size:13px;font-weight:600;color:var(--ink)}
-  .contact-form label span{font-weight:400}
-  .contact-form .form-note,.contact-form #form-status{color:var(--muted);font-size:13px}
-  .contact-form button:disabled{opacity:.6;cursor:wait}
-  .contact-info a{overflow-wrap:anywhere}
-  @media(max-width:1000px){.nav-links{gap:15px}.nav-logo{font-size:16px}.nav-inner{padding-left:22px;padding-right:22px}}
-  @media(max-width:920px){.governance-layout,.services-grid{grid-template-columns:1fr}.about p{margin-left:auto;margin-right:auto}}
-  @media(max-width:600px){.container{padding:0 22px}.nav-logo{font-size:15px;gap:6px}.scene{padding-top:120px;padding-bottom:150px}.hero-copy h1{font-size:42px}.hero-copy p{font-size:17px}.contact-form{padding:24px}.house{right:7%;transform:scale(.7);transform-origin:bottom right}}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-
-
-  .momentum{background:var(--sand2)}
-  .momentum .sec-head .intro{max-width:76ch}
-  .momentum-table-wrap{margin-top:44px}
-  .momentum-table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
-  .momentum-table caption{text-align:left;font-family:var(--disp);font-weight:600;font-size:clamp(22px,3vw,30px);line-height:1.2;margin-bottom:26px;color:var(--ink)}
-  .momentum-table th,.momentum-table td{padding:21px 16px;border-bottom:1px solid #c4b698;vertical-align:top}
-  .momentum-table thead th{font-size:13px;border-bottom:2px solid #b8a987}
-  .momentum-table tbody th{font-family:var(--disp);font-size:19px;font-weight:600}
-  .momentum-table td{color:var(--muted)}
-  .momentum-table td:nth-child(3){white-space:nowrap}
-  .momentum-table th:first-child,.momentum-table td:first-child{padding-left:0}
-  .momentum-cta{margin-top:32px}
-  @media(max-width:600px){
-    .momentum-table th,.momentum-table td{padding:16px 6px;font-size:12px}
-    .momentum-table tbody th{font-size:14px}
-    .momentum-table thead th{font-size:11px}
-    .momentum-table td:nth-child(3){white-space:normal}
-  }
-
-
-  .test-grid{grid-template-columns:repeat(2,1fr)}
-  @media(max-width:650px){.test-grid{grid-template-columns:1fr}}
-  .testimonial-photo{width:72px;height:72px;object-fit:cover;border-radius:50%;border:3px solid var(--sand2);margin-bottom:14px}
-  .case-studies .sec-head{margin-bottom:42px}
-  .case-study{display:grid;grid-template-columns:220px 1fr;gap:36px;background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:32px;margin-top:24px;align-items:start}
-  .case-study-img img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
-  .case-study h3{font-size:26px;margin-bottom:6px}
-  .case-role{font-size:14px;color:var(--muted);margin-bottom:24px}
-  .case-study h4{font-size:15px;margin:22px 0 8px}
-  .case-study p{font-size:15px;color:var(--muted);line-height:1.75}
-  .case-link{display:inline-block;margin-top:24px;color:#9B4D2C;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-  @media(max-width:1100px){
-    .nav-toggle{display:block}
-    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(16,26,48,.98);padding:8px 26px 20px}
-    nav.open .nav-links{display:flex}
-    .nav-links>a:not(.btn){padding:13px 0;border-bottom:1px solid rgba(251,244,231,.08)}
-    .nav-links .btn{margin-top:14px;justify-content:center}
-  }
-  @media(max-width:650px){.case-study{grid-template-columns:1fr;gap:24px;padding:24px}.case-study-img{max-width:180px}}
-
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Lead Reactivation &amp; Follow-Up | Lighthouse AI Consulting</title>
+<meta name="description" content="Reconnect with old leads using AI-powered follow-up. Turn past enquiries into conversations and booked calls with Lighthouse AI Consulting.">
+<link rel="icon" href="beacon.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
 </head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-
-<nav id="nav">
-  <div class="nav-inner">
-    <a href="#home" class="nav-logo">
-      <svg width="28" height="28" viewBox="-20 -2 68 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="14" cy="34" r="32" fill="none" stroke="#FBF4E7" stroke-width="1.5"/>
-        <rect x="8" y="22" width="12" height="28" fill="#FBF4E7"/>
-        <path d="M14 10 L8 22 L20 22Z" fill="#FBF4E7"/>
-        <circle cx="14" cy="14" r="4" fill="#F4B26A"/>
-        <line x1="-4" y1="14" x2="6" y2="14" stroke="#F4B26A" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="22" y1="14" x2="32" y2="14" stroke="#F4B26A" stroke-width="1.5" stroke-linecap="round"/>
-        <rect x="8" y="34" width="12" height="4" fill="#F4B26A"/>
-      </svg>
-      Lighthouse <em>AI</em> Consulting
-    </a>
-    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
-    <div class="nav-links" id="nav-links">
-      <a href="#automations">Automations</a>
-      <a href="#how-i-work">How I Work</a>
-      <a href="#responsible-ai">Responsible AI</a>
-      <a href="#about">About</a>
-      <a href="#case-studies">Case Studies</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact" class="btn btn-primary">Let’s talk</a>
-    </div>
+<body id="home">
+<a class="skip" href="#main">Skip to content</a>
+<nav id="nav" aria-label="Main">
+  <div class="wrap bar">
+    <a class="brand" href="#home"><img src="beacon.svg" alt="" width="44" height="48"><span>Lighthouse<small>AI Consulting</small></span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-controls="links" aria-expanded="false"><span></span></button>
+    <div class="nav-links" id="links"><a href="#services">Services</a><a href="#case-studies">Case Studies</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    <a class="btn" href="#contact">Book a Free Call <span aria-hidden="true">→</span></a>
   </div>
 </nav>
-
-<!-- HERO -->
 <main id="main">
-<section class="scene" id="home">
-  <div class="stars">
-    <i style="left:10%;top:16%"></i><i style="left:20%;top:28%"></i><i style="left:32%;top:12%"></i>
-    <i style="left:46%;top:22%"></i><i style="left:58%;top:14%"></i><i style="left:70%;top:26%"></i>
-    <i style="left:80%;top:18%;width:3px;height:3px"></i><i style="left:16%;top:40%"></i><i style="left:40%;top:36%"></i>
-    <i style="left:6%;top:24%"></i><i style="left:88%;top:32%"></i><i style="left:52%;top:8%"></i>
-  </div>
-  <div class="glow"></div>
-  <div class="beam b2"></div>
-  <div class="beam"></div>
-
-  <div class="house">
-    <div class="lantern"></div>
-    <div class="gallery"></div>
-    <div class="towerwrap">
-      <div class="tower"></div>
-      <div class="band b1"></div>
-      <div class="band b2"></div>
-    </div>
-    <div class="base"></div>
-  </div>
-  <div class="rocks"></div>
-
-  <div class="container">
-    <div class="hero-copy">
-      <div class="eyebrow">AI for life science recruitment</div>
-      <h1>Less admin.<br><em>More time</em> to close placements.</h1>
-      <p>I help life science recruitment teams reduce manual admin with custom AI automations, supported by practical guidance on navigating regulations like the EU AI Act.</p>
-      <div class="hero-ctas">
-        <a href="#contact" class="btn btn-primary">Book a Discovery Call</a>
-        <a href="#automations" class="btn btn-ghost">Explore automations</a>
+<section class="hero leads">
+  <div class="wrap">
+    <div class="pitch">
+      <div class="badge"><span aria-hidden="true">•</span> AI Automation Agency</div>
+      <h1>Convert Your <br><em>Old Leads</em> Into <br>Cash On Demand</h1>
+      <p>Turn your dormant database into a 24/7 cash machine using <strong>AI-powered follow-up.</strong> No extra staff. No wasted leads. Just results.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Get Started <span aria-hidden="true">→</span></a>
+        <button class="btn watch" type="button" aria-haspopup="dialog" aria-controls="demo"><span aria-hidden="true">▶</span> Watch Demo</button>
       </div>
+    </div>
+    <figure class="phone-stage" aria-label="Example of a follow-up conversation leading to a booked call">
+      <div class="phone">
+        <div class="status" aria-hidden="true">9:41
+          <svg width="61" height="13" viewBox="0 0 61 13" fill="currentColor">
+            <path d="M0 12V9h3v3zm5 0V7h3v5zm5 0V4h3v8zm5 0V1h3v11z"/>
+            <path d="M22 4q8-7 16 0M25 7q5-5 10 0M28 10q2-2 4 0" fill="none" stroke="currentColor" stroke-width="2"/>
+            <rect x="42" y="2" width="17" height="9" rx="2" stroke="currentColor" fill="none"/><rect x="44" y="4" width="13" height="5" rx="1"/><path d="M60 5h1v3h-1z"/>
+          </svg>
+        </div>
+        <div class="chat-head"><b>OS</b> Oak Studio</div>
+        <div class="thread">
+          <small>Today, 9:38 AM</small>
+          <div>Hi Sam, it’s Oak Studio’s AI assistant. Still looking for a quote for your kitchen?</div>
+          <div>Yes! We’re ready to start. Can we talk tomorrow?</div>
+          <div>Of course. Would 10 am or 2 pm suit you?</div>
+          <div>2 pm works for me!</div>
+        </div>
+        <div class="composer" aria-hidden="true">Message <span>↑</span></div>
+      </div>
+      <figcaption>
+        <svg width="46" height="46" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="6" width="24" height="22" rx="4"/><path d="M4 13h24M10 3v6m12-6v6M11 20l3 3 7-7"/>
+        </svg>
+        <div><strong>Call booked</strong><small>Tomorrow at 2:00 PM</small></div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<dialog id="demo" aria-labelledby="demo-title">
+  <form method="dialog"><button aria-label="Close demo">×</button></form>
+  <div class="label">Sample conversation</div>
+  <h2 id="demo-title">From enquiry to call</h2>
+  <div class="conversation">
+    <p>Hi Sam, I’m Oak Studio’s AI assistant. You asked about a kitchen redesign in May. Are you still looking for a quote?</p>
+    <p>Yes, we’re finally ready to start. Can I speak to someone tomorrow?</p>
+    <p>Absolutely. Would 10 am or 2 pm suit you?</p>
+    <p>2 pm works for me.</p>
+    <p>You’re booked for 2 pm tomorrow. I’ll send the confirmation now.</p>
+  </div>
+  <button class="textlink replay" type="button">Replay demo ↻</button>
+  <a class="btn" href="#contact">Get Started →</a>
+</dialog>
+<section class="mist pad" id="services" aria-labelledby="services-title">
+  <div class="wrap" id="automations">
+    <div class="label">What we do</div>
+    <h2 id="services-title">How We Help You Win</h2>
+    <p>Four AI-powered systems that work your leads around the clock, so you don’t have to.</p>
+    <div class="bots">
+      <article>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a9 8 0 0 1-9 8 10 10 0 0 1-4-.8L3 21l1.5-5.5A8 8 0 0 1 3 11a9 8 0 0 1 18 0ZM8 10h8m-8 3h5"/></svg>
+        <h3>Database Reactivation Bot</h3>
+        <p>Reconnect with leads you’ve already paid for. The bot starts a natural SMS conversation and helps interested contacts book a call.</p>
+        <details>
+          <summary aria-label="Learn more about Database Reactivation Bot"><span>Learn more →</span><span>Show less ↑</span></summary>
+          <p>Choose a group of past enquiries, check contact preferences and agree on the opening message. The bot offers available times and stops follow-ups when someone opts out.</p>
+          <a class="textlink" data-service="Database Reactivation Bot" href="#contact">Discuss this bot →</a>
+        </details>
+      </article>
+      <article>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2 3 14h8l-1 8 11-13h-8z"/></svg>
+        <h3>Speed to Lead AI Bot</h3>
+        <p>Respond to new enquiries while your business is still on the customer’s mind. The bot starts the conversation as soon as a lead comes in.</p>
+        <details>
+          <summary aria-label="Learn more about Speed to Lead AI Bot"><span>Learn more →</span><span>Show less ↑</span></summary>
+          <p>When a website form reaches your CRM, the bot asks what the customer needs and offers a next step. Your team receives a summary so the customer won’t need to repeat themselves.</p>
+          <a class="textlink" data-service="Speed to Lead AI Bot" href="#contact">Discuss this bot →</a>
+        </details>
+      </article>
+      <article>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9 9 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg>
+        <h3>Out of Hours AI Bot</h3>
+        <p>Keep evening and weekend enquiries moving. The bot answers questions, checks what the customer needs and books appointments while you’re away.</p>
+        <details>
+          <summary aria-label="Learn more about Out of Hours AI Bot"><span>Learn more →</span><span>Show less ↑</span></summary>
+          <p>Set your opening hours, booking rules and approved answers. If a question needs a person, the bot records it and tells the customer when to expect a reply.</p>
+          <a class="textlink" data-service="Out of Hours AI Bot" href="#contact">Discuss this bot →</a>
+        </details>
+      </article>
+      <article>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3 6.4 7 1-5 5 .99 7L12 18l-6 3.4 1-7-5-5 7-1z"/></svg>
+        <h3>Google Reviews AI Bot</h3>
+        <p>Reply to Google reviews in your brand voice. The bot drafts a personal response to each review and flags sensitive feedback for your team.</p>
+        <details>
+          <summary aria-label="Learn more about Google Reviews AI Bot"><span>Learn more →</span><span>Show less ↑</span></summary>
+          <p>Share examples of how you respond to customers. The bot uses those examples to draft replies, leaving complaints and unusual requests for a team member to review.</p>
+          <a class="textlink" data-service="Google Reviews AI Bot" href="#contact">Discuss this bot →</a>
+        </details>
+      </article>
     </div>
   </div>
 </section>
-
-<section class="about band-warm pad" id="about"><div class="container"><div class="about-wrap">
-  <img src="images/Headshot.jpg" alt="Colm O’Regan, founder of Lighthouse AI Consulting" class="about-photo" width="260" height="300" loading="lazy">
-  <div><div class="eyebrow">Science background. Practical implementation.</div><h2>Meet Colm O’Regan</h2><p>I’m a former research scientist with a <strong>Ph.D. in chemistry and over 10 years working in research labs</strong>. That experience shapes how I approach AI: examine the evidence, test assumptions and understand the limits.</p><p>Since 2015, I’ve worked with businesses on marketing strategy, content and technology adoption. Today, I help life science recruitment teams put AI and automation to work on the administrative bottlenecks that slow them down.</p><p>You work directly with me throughout. Based in Ireland, I support clients worldwide with workflow discovery, custom implementation and practical AI governance.</p></div>
-</div></div></section>
-
-<!-- LOGOS -->
-<section class="logos">
-  <div class="container">
-    <div class="logos-label">Trusted by teams at companies like</div>
-    <div class="logos-grid">
-      <span>Hitachi High-Tech</span>
-      <span>Thermo Fisher Scientific</span>
-      <span>ZEISS</span>
-      <span>Leica Microsystems</span>
-      <span>Merck</span>
-    </div>
+<section class="dark pad comparison" id="comparison" aria-labelledby="comparison-title">
+  <div class="wrap">
+    <span class="why-tag">Why</span>
+    <h2 id="comparison-title">AI vs <em>The Alternatives</em></h2>
+    <p>What happens when a lead gets in touch after hours? Compare AI, manual follow-up and doing nothing.</p>
+    <table aria-labelledby="comparison-title">
+      <thead>
+        <tr>
+          <td></td>
+          <th scope="col">AI <span>Recommended</span></th>
+          <th scope="col">Manual Follow-Up</th>
+          <th scope="col">Doing Nothing</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Responds to leads 24/7</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td>With shift cover</td><td><span class="no" role="img" aria-label="No">×</span></td></tr>
+        <tr><th scope="row">Replies within 60 seconds</th><td>If enabled</td><td>When available</td><td><span class="no" role="img" aria-label="No">×</span></td></tr>
+        <tr><th scope="row">Reconnects with dormant leads</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">×</span></td></tr>
+        <tr><th scope="row">Books calls after hours</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td>With shift cover</td><td><span class="no" role="img" aria-label="No">×</span></td></tr>
+        <tr><th scope="row">Drafts Google review replies</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">×</span></td></tr>
+        <tr><th scope="row">Follows up on abandoned carts</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">×</span></td></tr>
+        <tr><th scope="row">Handles multiple chats at once</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td>Limited</td><td><span class="no" role="img" aria-label="No">×</span></td></tr>
+        <tr><th scope="row">Sends reminders automatically</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">×</span></td><td><span class="no" role="img" aria-label="No">×</span></td></tr>
+        <tr><th scope="row">Staff involvement</th><td>As needed</td><td>Every reply</td><td>None</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
-
-<!-- WHAT IS / STORY -->
-<section class="what-is pad">
-  <div class="container">
-    <div class="what-is-wrap">
-      <div>
-        <div class="eyebrow">My story</div>
-        <h2>What is Lighthouse AI Consulting?</h2>
-        <p>The name Lighthouse takes its inspiration from the lighthouse that stands on Fastnet Rock off the southwest coast of Ireland. For over a century, it has guided ships safely through some of the most challenging waters in the North Atlantic.</p>
-        <p>That's the idea behind Lighthouse AI Consulting. I shine a light on AI and help life science recruitment teams see a practical path towards AI adoption. No hype, no confusion, just clear, practical guidance that delivers real results.</p>
-        <p>Based in Ireland and serving clients worldwide, Lighthouse AI Consulting brings hands-on expertise to every engagement, whether you're across the road or across the ocean.</p>
-      </div>
-      <div class="what-is-logo">
-        <img src="images/lighthouse-logo-navy-gold.png" alt="Lighthouse AI Consulting">
-      </div>
+<section class="dark pad revive" id="get-started" aria-labelledby="revive-title">
+  <div class="wrap">
+    <div class="label">Get Started Today</div>
+    <h2 id="revive-title">Ready to Revive<br> Your <em>Dead Leads?</em></h2>
+    <p>Book your free strategy session now and find out how much money is sitting untouched in your database.</p>
+    <div class="revive-actions">
+      <a class="btn" href="#contact">Book Your Free Call <span aria-hidden="true">→</span></a>
+      <button class="btn" type="button" aria-haspopup="dialog" aria-controls="demo">Watch the Demo First</button>
     </div>
+    <ul>
+      <li>Free strategy call</li>
+      <li>30 minutes</li>
+      <li>Personalised follow-up plan</li>
+    </ul>
   </div>
 </section>
-
-<!-- WHY -->
-<section class="why band-dark pad" id="approach">
-  <div class="container">
-    <div class="sec-head">
-      <div class="eyebrow">Why Lighthouse AI</div>
-      <h2>Practical AI for specialist recruitment</h2>
-    </div>
-    <div class="why-grid">
-      <div class="why-card">
-        <div class="icon">🎯</div>
-        <h3>Strategy Before Tools</h3>
-        <p>We start with your recruitment workflow, systems and bottlenecks. Then we select a focused automation with a clear outcome to test.</p>
-      </div>
-      <div class="why-card">
-        <div class="icon">⚡</div>
-        <h3>Practical, Not Theoretical</h3>
-        <p>I build and test workflows around your existing tools where integration is feasible, then train your recruiters and document how to use them.</p>
-      </div>
-      <div class="why-card">
-        <div class="icon">🛡️</div>
-        <h3>Direct Access to Me</h3>
-        <p>I'm not an agency, and I don't pass work off to junior staff. You work directly with me for the project duration, which helps us build a relationship from the start.</p>
-      </div>
-      <div class="why-card">
-        <div class="icon">🌍</div>
-        <h3>Global Reach</h3>
-        <p>Ireland-based, serving clients worldwide. Whether you're a growing startup or an established enterprise, I adapt to your pace and scale.</p>
-      </div>
-    </div>
-  </div>
+<section class="pad" id="case-studies"><div class="wrap">
+  <div class="label">Case studies</div><h2>Previous AI strategy work</h2>
+  <p>Two clients share how they used their AI marketing roadmaps.</p>
+  <div class="quotes"><article><blockquote>“He asked great questions to make sure the roadmap matched what I needed, and gave me a clear plan with practical tools I could use straight away.”</blockquote><div class="person"><img src="images/ricardo.jpg" width="60" height="60" loading="lazy" alt=""><div>Ricardo Wilkins<small>Health Science Author, ASEA</small></div></div><a class="textlink" href="case-studies.html#ricardo">Read case study →</a></article><article><blockquote>“He broke the process down into bite-size steps and spoke directly to my pain points.”</blockquote><div class="person"><img src="images/shawn.jpg" width="60" height="60" loading="lazy" alt=""><div>Shawn Jones Clarke<small>Wellness Consultant, ASEA</small></div></div><a class="textlink" href="case-studies.html#shawn">Read case study →</a></article></div></div></section>
+<section class="wrap split pad" id="about">
+  <img class="portrait" src="images/Headshot.jpg" width="576" height="576" alt="Colm O’Regan" loading="lazy">
+  <div id="why"><div class="label">About Lighthouse</div><h2>I’m Colm O’Regan.</h2><p>I spent over a decade working in research labs and earned a PhD in chemistry. I bring the same habits to AI consulting. We agree on what success looks like, run a small test and examine the evidence together.</p><p>Since 2015, I’ve helped businesses with marketing, content and technology adoption. Today I help businesses reconnect with people who’ve already shown an interest. You work directly with me from the first call through launch.</p><p>Based in Ireland, I work with teams worldwide. Lighthouse takes its name from Fastnet Rock off the coast of West Cork.</p></div>
 </section>
-
-<section class="momentum pad" id="how-i-work" aria-labelledby="momentum-title">
-  <div class="container">
-    <div class="sec-head">
-      <div class="eyebrow">How I Work</div>
-      <h2 id="momentum-title">The Momentum Method</h2>
-      <p class="intro">The Momentum Method is my five-stage approach to helping businesses turn AI opportunities into measurable results, starting with focused, low-risk projects and building towards lasting competitive advantage.</p>
-      <p class="intro">I call it the Momentum Method because it captures the principle behind how I work: start with quick wins and build towards larger, longer-term results. Each stage builds on what we learn and achieve, giving us the evidence and confidence to take the next step.</p>
-      <p class="intro">For life science recruitment teams, that could mean starting with interview scheduling or candidate follow-up, measuring the time saved, then building on what works across your recruitment process.</p>
-    </div>
-    <div class="momentum-table-wrap">
-      <table class="momentum-table">
-        <caption>Your AI consulting journey at a glance</caption>
-        <thead><tr><th scope="col">Step</th><th scope="col">Name</th><th scope="col">Duration</th><th scope="col">Core promise</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><th scope="row">Discover</th><td>7 days</td><td>Identify your best opportunities for AI-driven ROI</td></tr>
-          <tr><td>2</td><th scope="row">Prove</th><td>30 days</td><td>Test a focused AI solution and measure its value</td></tr>
-          <tr><td>3</td><th scope="row">Implement</th><td>90 days</td><td>Turn a successful pilot into a dependable business solution</td></tr>
-          <tr><td>4</td><th scope="row">Optimise</th><td>Ongoing</td><td>Maintain and continuously improve your AI investments</td></tr>
-          <tr><td>5</td><th scope="row">Transform</th><td>Long term</td><td>Build a sustainable AI-powered organisation</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <a href="#contact" class="btn btn-primary momentum-cta">Discuss your first step</a>
+<section class="mist pad" id="contact"><div class="wrap split">
+  <div><div class="label">Free 30-minute call</div><h2>Let’s talk about your leads.</h2>
+    <p>Tell me where your enquiries come from and what happens after the first conversation. We’ll identify a group of leads to start with and plan the first follow-up.</p>
+    <a class="textlink" href="mailto:colm@lighthouseaiconsulting.com">colm@lighthouseaiconsulting.com</a>
   </div>
-</section>
-
-<section class="services pad" id="automations">
-  <div class="container">
-    <div class="sec-head"><div class="eyebrow">Custom recruitment automations</div><h2>Give your recruiters their time back.</h2><p class="intro">Great placements depend on relationships and specialist judgement. I help life science recruitment teams reduce the manual work that gets in the way, with workflows designed around your ATS, CRM and day-to-day process.</p></div>
-    <div class="services-grid">
-      <article class="service-card"><div class="workflow-label">From CV to clear evidence</div><h3>CV screening support</h3><p>Extract qualifications, therapeutic-area experience and relevant skills into structured summaries. Help recruiters review candidates against agreed role requirements, with the original CV available for checking.</p><div class="outcome">Less manual reading and data entry. Recruiters retain selection decisions.</div></article>
-      <article class="service-card"><div class="workflow-label">From dormant record to conversation</div><h3>Candidate re-engagement</h3><p>Build follow-up workflows for candidates already in your database. Prepare relevant check-ins, capture updated availability and keep records current, with contact preferences built into the process.</p><div class="outcome">More consistent follow-up with the talent you already know.</div></article>
-      <article class="service-card"><div class="workflow-label">From blank email to relevant outreach</div><h3>Personalised outreach</h3><p>Prepare messages using the role brief and verified candidate information. Give recruiters drafts to review, manage follow-ups and stop sequences when someone replies or opts out.</p><div class="outcome">Less time drafting. More time having meaningful conversations.</div></article>
-      <article class="service-card"><div class="workflow-label">From email ping-pong to booked interview</div><h3>Interview scheduling</h3><p>Coordinate availability, share booking options and send confirmations and reminders. Keep your records up to date and route rescheduling requests to the right person.</p><div class="outcome">Fewer back-and-forth emails between candidates, clients and recruiters.</div></article>
-    </div>
-  </div>
-</section>
-<section class="band-dark pad" id="responsible-ai"><div class="container governance-layout">
-  <div class="sec-head"><div class="eyebrow">EU AI Act &amp; responsible adoption</div><h2>Move forward with AI.<br>Keep oversight in place.</h2><p class="intro">I help life science recruitment teams navigate the EU AI Act and turn regulatory considerations into practical decisions about how AI is selected, used and monitored.</p><p class="intro">AI used to analyse or filter applications, or evaluate candidates, can fall within the Act’s high-risk category. The intended use matters: a scheduling workflow and a candidate evaluation system need different assessments.</p><a class="source-link" href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener noreferrer">Read the European Commission’s AI Act overview ↗</a></div>
-  <div class="governance-points">
-    <article><h3>Understand your use cases</h3><p>Map where AI enters your process, assess risk classification and clarify responsibilities with your legal and compliance advisers.</p></article>
-    <article><h3>Build in human oversight</h3><p>Define review points, escalation routes and who can override an output. Keep recruiters accountable for candidate decisions.</p></article>
-    <article><h3>Put governance into practice</h3><p>Establish usage policies, staff training, documentation and checks for accuracy and bias. Review candidate data handling and GDPR considerations alongside AI risks.</p></article>
-    <p class="governance-note">Practical implementation and governance support; legal interpretation and formal compliance advice remain with your legal advisers.</p>
-  </div>
-</div></section>
-<!-- TESTIMONIALS -->
-<section class="testimonials band-warm pad" id="testimonials">
-  <div class="container">
-    <div class="eyebrow">Testimonials</div>
-    <h2 style="font-size:clamp(28px,4vw,44px)">What clients say</h2>
-    <p class="testimonial-context">Feedback on previous content and AI strategy engagements.</p>
-    <div class="test-grid">
-
-      <div class="test-card">
-        <blockquote>"Colm's AI Marketing Roadmap showed me exactly how AI could help with competitor research, audience insights, and creating content quickly. He asked great questions to make sure the roadmap matched what I needed, and gave me a clear plan with practical tools I could use straight away. I'd recommend this to any marketer who feels stuck or overwhelmed by AI."</blockquote>
-        <img class="testimonial-photo" src="images/ricardo.jpg" alt="Ricardo Wilkins" width="72" height="72" loading="lazy">
-        <div class="attr">– Ricardo Wilkins, Health Science Author, ASEA</div>
-      </div>
-      <div class="test-card">
-        <blockquote>"I was blown away by how comprehensive and tailored Colm's AI Roadmap service is. He broke the process down into bite-size steps and spoke directly to my pain points. I'd recommend it to any marketer who wants to use AI to work smarter, not harder."</blockquote>
-        <img class="testimonial-photo" src="images/shawn.jpg" alt="Shawn Jones Clarke" width="72" height="72" loading="lazy">
-        <div class="attr">– Shawn Jones Clarke, Wellness Consultant, ASEA</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="case-studies pad" id="case-studies" aria-labelledby="cases-title">
-  <div class="container">
-    <div class="sec-head"><div class="eyebrow">Case studies</div><h2 id="cases-title">From AI uncertainty to a practical plan.</h2><p class="intro">These previous AI marketing engagements show how I help clients turn opportunities into clear, workable next steps.</p></div>
-
-    <div class="case-study">
-      <div class="case-study-img">
-        <img src="images/ricardo.jpg" alt="Ricardo Wilkins" loading="lazy">
-      </div>
-      <div>
-        <h3>Ricardo Wilkins</h3>
-        <div class="case-role">Health Science Author, ASEA</div>
-        <h4>Problem</h4>
-        <p>Ricardo was struggling to market his pain relief product on LinkedIn. Because of his caregiving responsibilities, he had very limited time, and marketing often got pushed aside. He was interested in AI but unsure how to use it in a practical way.</p>
-        <h4>Solution</h4>
-        <p>Ricardo used the AI Marketing Roadmap to build a tailored, realistic plan. The work focused on identifying his ideal audience, clarifying their pain points, and showing him how tools like ChatGPT and Perplexity could support competitor research and content creation. A simple workflow was created to fit his time constraints.</p>
-        <h4>Results</h4>
-        <p>Ricardo gained a clear plan, more confidence using AI, and a faster way to create relevant content. He discovered he could market more consistently without spending hours each week, which helped him save time and reduce overwhelm.</p>
-        <a href="https://colmporegan.com/wp-content/uploads/2025/05/Case-study.pdf" target="_blank" rel="noopener noreferrer" class="case-link">Read the full case study</a>
-      </div>
-    </div>
-
-    <div class="case-study">
-      <div class="case-study-img">
-        <img src="images/shawn.jpg" alt="Shawn Jones Clarke" loading="lazy">
-      </div>
-      <div>
-        <h3>Shawn Jones Clarke</h3>
-        <div class="case-role">Wellness Consultant, ASEA</div>
-        <h4>Problem</h4>
-        <p>Shawn wanted to use AI but felt overwhelmed by how fast everything was changing. Content demands were building up, and social media was becoming a major pain point. She needed a simpler way to create professional, engaging content without burning out.</p>
-        <h4>Solution</h4>
-        <p>Shawn booked the AI Marketing Roadmap to get clarity and direction. The roadmap was tailored to her goals, bandwidth, and platforms, and broke complex AI tools into simple, actionable steps. It also mapped out a repeatable process for creating, scheduling, and reviewing content more efficiently.</p>
-        <h4>Results</h4>
-        <p>Shawn left with a structured system for using AI in her day-to-day marketing. She felt more confident, less overwhelmed, and better able to create content consistently using bite-sized, AI-supported steps.</p>
-        <a href="https://colmporegan.com/wp-content/uploads/2025/05/Case-study-Shawn-Clarke.pdf" target="_blank" rel="noopener noreferrer" class="case-link">Read the full case study</a>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section class="contact band-dark pad" id="contact"><div class="container"><div class="contact-wrap">
-  <div><div class="eyebrow">Let’s find your first workflow</div><h2>What’s slowing your recruiters down?</h2><p>Request a free 30-minute discovery call. Tell me where the admin piles up, and we’ll explore how a custom automation could help your team spend more time on placements.</p><div class="contact-info"><p>Or email me directly:<br><a href="mailto:colm@lighthouseaiconsulting.com">colm@lighthouseaiconsulting.com</a></p></div></div>
   <form class="contact-form" id="contact-form" action="https://formspree.io/f/xlgoynyz" method="POST">
-    <input type="hidden" name="_source" value="life-science-recruitment">
+    <input type="hidden" name="_source" value="lead-reactivation">
     <label for="name">Your name</label><input id="name" type="text" name="name" autocomplete="name" required>
     <label for="email">Work email</label><input id="email" type="email" name="email" autocomplete="email" required>
     <label for="company">Company <span>(optional)</span></label><input id="company" type="text" name="company" autocomplete="organization">
-    <label for="service">Where would you like help?</label><select id="service" name="service"><option>Not sure yet, let’s talk</option><option>CV screening support</option><option>Candidate re-engagement</option><option>Personalised outreach</option><option>Interview scheduling</option><option>EU AI Act &amp; AI governance</option></select>
-    <label for="message">Your biggest bottleneck <span>(optional)</span></label><textarea id="message" name="message" placeholder="Tell me about the workflow, without including candidate information."></textarea>
+    <label for="service">Where would you like help?</label><select id="service" name="service"><option>Not sure yet, let’s talk</option><option>Database Reactivation Bot</option><option>Speed to Lead AI Bot</option><option>Out of Hours AI Bot</option><option>Google Reviews AI Bot</option></select>
+    <label for="message">Your biggest bottleneck <span>(optional)</span></label><textarea id="message" name="message" placeholder="Tell me how you follow up today. Please leave out personal details about your leads."></textarea>
     <button type="submit" class="btn btn-primary">Request a discovery call</button><p class="form-note">I’ll reply to arrange a time for us to talk.</p><p id="form-status" role="status" aria-live="polite" hidden></p>
   </form>
-</div></div></section>
-<section class="faq band-warm pad" id="faq"><div class="container"><div class="eyebrow">Your questions, answered</div><h2>Before we get started</h2><div class="faq-list">
-  <div class="faq-item"><h3>Who do you work with?</h3><p>Life science recruitment agencies and specialist recruitment teams working across biotech, pharma, medtech and clinical research, particularly teams held back by repetitive admin.</p></div>
-  <div class="faq-item"><h3>Can you work with our existing ATS or CRM?</h3><p>We start by reviewing your current setup. Integration depends on the access and capabilities your systems provide. I’ll establish what’s feasible before recommending a build.</p></div>
-  <div class="faq-item"><h3>Will AI make hiring decisions?</h3><p>The workflows I design keep recruiters responsible for candidate decisions. AI can prepare and organise information for review. Human review alone does not remove any applicable regulatory obligations.</p></div>
-  <div class="faq-item"><h3>Can we start with just one workflow?</h3><p>Yes. A focused pilot lets us test a useful improvement, measure time saved and check quality before extending automation across your process.</p></div>
-  <div class="faq-item"><h3>How do you approach the EU AI Act?</h3><p>We assess the intended use, identify governance needs and establish practical controls, working with your legal or compliance advisers where needed. No tool or human checkpoint is a blanket guarantee of compliance.</p></div>
-  <div class="faq-item"><h3>What happens on the discovery call?</h3><p>We spend 30 minutes discussing your recruitment process, the work taking up your team’s time and where automation could help. You’ll leave with a clearer next step.</p></div>
-</div></div></section>
-<!-- FINAL CTA -->
-<section class="final-cta pad">
-  <div class="container">
-    <h2>Ready to give your recruiters time back?</h2>
-    <p>Let’s find the first recruitment workflow worth automating.</p>
-    <div class="hero-ctas">
-      <a href="#contact" class="btn btn-primary">Book a Discovery Call</a>
-    </div>
-  </div>
-</section>
-
+</div></section>
 </main>
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="footer-bottom">
-      <span>&copy; 2026 Lighthouse AI Consulting. All rights reserved.</span>
-    </div>
-  </div>
-</footer>
-
-<script>
-const form = document.getElementById('contact-form');
-form.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const button = form.querySelector('button');
-  const status = document.getElementById('form-status');
-  button.disabled = true;
-  button.textContent = 'Sending…';
-  status.hidden = false;
-  status.textContent = '';
-  try {
-    const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-    if (!response.ok) throw new Error('Submission failed');
-    form.reset();
-    status.textContent = 'Thanks, your request has been sent. I’ll reply to arrange your discovery call.';
-  } catch {
-    status.textContent = 'Your request could not be sent. Please try again or email colm@lighthouseaiconsulting.com.';
-  } finally {
-    button.disabled = false;
-    button.textContent = 'Request a discovery call';
-  }
-});
-const nav = document.getElementById('nav');
-const toggle = nav.querySelector('.nav-toggle');
-function closeMenu() { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
-toggle.addEventListener('click', () => { const open = nav.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(open)); });
-nav.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', closeMenu));
-document.addEventListener('keydown', event => { if (event.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); toggle.focus(); } });
-</script>
+<footer><div class="wrap">© 2026 Lighthouse AI Consulting <a href="case-studies.html">Case studies</a><a href="https://www.linkedin.com/in/colmporegan/">LinkedIn ↗</a><a href="#home">Back to top ↑</a></div></footer>
 </body>
 </html>

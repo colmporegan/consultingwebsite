@@ -1,0 +1,54 @@
+:root {
+  --ink:#102b49;
+  --text:var(--ink);
+  --paper:#fff;
+  --warm:#edf3f6;
+  --card:#fdf4e7;
+  --field:#fff;
+  --border:#c5d1db;
+  --accent:#edb459;
+  --accent-dark:#245884;
+  --accent-soft:#edf3f6;
+  --muted:#41556b;
+  --display:Georgia,'Times New Roman',serif;
+  --body:'Helvetica Neue',Arial,sans-serif;
+  --mono:var(--body);
+}
+nav,nav.scrolled{background:var(--ink)}
+.brand{font-size:24px;line-height:1;letter-spacing:-.04em}
+.brand small{display:block;font:bold 9px Arial;letter-spacing:1.9px;text-transform:uppercase;margin-top:5px}
+.brand img{background:var(--card);border-radius:50%;padding:5px}
+.nav-links>a:not(.btn){color:white}
+.nav-links{gap:20px}
+.hero{background:var(--ink);padding:150px 0 70px;min-height:auto}
+.hero-grid-bg{background:url(images/fastnet.jpg) 80% center/cover;mask-image:linear-gradient(90deg,transparent 30%,#000 100%);opacity:.48}
+.hero-glow{display:none}
+.hero-inner{width:100%;max-width:var(--maxw)}
+.hero-inner>div:first-child{max-width:700px}
+.hero h1,h2.section-title,.hero-strip .stat b{font-weight:400;letter-spacing:-.04em}
+.hero h1 .hl{font-style:italic}
+.hero .sub,.hero .reassure,.hero-strip .stat span{color:white}
+.hero-strip{gap:36px;margin-top:52px}
+.hero .kicker,.eyebrow{font-weight:bold;line-height:1.5}
+.btn:not(.btn-ghost),.btn:not(.btn-ghost):hover{background:var(--accent);color:var(--ink);box-shadow:none;border-color:transparent;border-radius:7px}
+.btn:not(.btn-ghost):hover{background:var(--card);border-color:var(--ink)}
+@media(max-width:1100px){
+  .nav-links{gap:12px}
+  .hero-grid-bg{opacity:.22}
+}
+@media(max-width:980px){
+  .nav-toggle{display:block}
+  .nav-links{display:none;position:absolute;inset:100% 0 auto;background:var(--ink);flex-direction:column;padding:22px}
+  nav.open .nav-links{display:flex}
+}
+@media(max-width:600px){
+  .hero{padding:114px 0 50px}
+  .hero-strip{gap:20px}
+  .hero-strip .stat{max-width:100%}
+  .hero-grid-bg{opacity:.13}
+  .nav-inner{padding-inline:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
